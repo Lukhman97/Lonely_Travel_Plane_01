@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stories</title>
+
+<link rel="stylesheet" href="./stories.css">
+</head>
+<body>
+
+<!-- ---------------- NAVBAR ---------------- -->
+<div class="navbar">
+    <div class="logo">🌍 Lonely Planet</div>
+
+    <div class="nav-links">
+        <a href="./destination.html">DESTINATIONS</a>
+        <a href="./book.html">BOOKS</a>
+        <a href="./trips.html">TRIPS</a>
+        <a href="./stories.html">STORIES</a>
+    </div>
+
+    <div class="nav-right">
+    <div class="nav-search">
+    <span id="navSearchIcon" style="cursor:pointer;">🔍</span>
+    <input 
+        type="text" 
+        id="navSearchInput" 
+        placeholder="Search destinations, trips..."
+        style="display:none;"
+    >
+</div>
+
+    <span id="showCart">Show Cart</span>
+    <span id="welcomeUser" style="display:none;"></span>
+    <button id="signInBtn" onclick="openSignin()">SIGN IN</button>
+    <button id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+</div>
+
+
+</div>
+
+
+<!-- SLIDER -->
+
+<div class="slider-wrapper">
+
+    <!-- Arrows -->
+    <div class="arrow left-arrow" onclick="moveSlide(-1)">&#10094;</div>
+    <div class="arrow right-arrow" onclick="moveSlide(1)">&#10095;</div>
+
+    <div class="title-center">Travel Stories</div>
+
+    <!-- Slides -->
+    <div class="slider" id="slider">
+
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e');">
+            <div class="slide-text">A guide to Martinique</div>
+        </div>
+
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1523731407965-2430cd12f5e4');">
+            <div class="slide-text">The 8 best places to visit in Puglia</div>
+        </div>
+
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e');">
+            <div class="slide-text">18 fabulous free things to do in Dublin</div>
+        </div>
+
+    </div>
+</div>
+<!-- MAIN CENTER COLUMN -->
+<div class="main-container">
+    <div class="center-column">
+
+        <div id="adsContainer"></div>
+        <div id="pagination" class="pagination"></div>
+
+    </div>
+</div>
+<!-- =============== ADVERTISEMENT BANNER =============== -->
+<div class="ad-banner">
+    <div class="ad-label">ADVERTISEMENT</div>
+
+    <img src="https://via.placeholder.com/900x120/8b3ffc/ffffff?text=Travel+recs+you+can+trust+-+Shop+Now"
+         class="ad-image">
+</div>
+
+<hr class="footer-divider">
+
+<!-- =============== FOOTER MAIN SECTION =============== -->
+<footer class="lp-footer">
+
+    <!-- LEFT BLOCK -->
+    <div class="footer-left">
+
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Lonely_Planet_Logo.svg/2560px-Lonely_Planet_Logo.svg.png"
+             class="footer-logo">
+
+        <p class="footer-tagline">For Explorers Everywhere</p>
+
+        <!-- SOCIAL ICONS -->
+        <div class="footer-social">
+            <span>📘</span>
+            <span>🐦</span>
+            <span>🎥</span>
+            <span>📸</span>
+            <span>📌</span>
+        </div>
+
+        <!-- SUBSCRIBE -->
+        <h4 class="footer-subtitle">SUBSCRIBE</h4>
+        <p class="footer-smalltext">Get 20% off your first order.</p>
+
+        <input type="email" class="footer-input" placeholder="Email address">
+
+        <button class="footer-btn">Subscribe now</button>
+
+        <p class="footer-legal">
+            Subscribe to Lonely Planet newsletters and promotions.<br>
+            Read our <a href="#" class="footer-link">Privacy Policy</a>
+        </p>
+
+    </div>
+
+    <!-- RIGHT SIDE COLUMNS -->
+    <div class="footer-columns">
+
+        <div class="footer-col">
+            <h4>TOP DESTINATIONS</h4>
+            <p>New York City</p>
+            <p>Paris</p>
+            <p>Italy</p>
+            <p>Costa Rica</p>
+            <p>Japan</p>
+            <p>USA</p>
+            <p>Amsterdam</p>
+            <p>Portugal</p>
+            <p>Cancún</p>
+            <p>Chicago</p>
+            <p>England</p>
+            <p>Tokyo</p>
+        </div>
+
+        <div class="footer-col">
+            <h4>TRAVEL INTERESTS</h4>
+            <p>Adventure Travel</p>
+            <p>Art and Culture</p>
+            <p>Beaches</p>
+            <p>F</p></div>
+
+
+<script src="./cart.js"></script>
+<script src="./stories.js"></script>
+</body>
+</html>

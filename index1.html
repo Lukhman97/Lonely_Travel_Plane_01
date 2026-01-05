@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            padding: 0px;
+            margin: 0px;
+        }
+        .one{
+            background-color: rgba(224, 216, 205, 0.896);
+            height: 600px;
+            padding-top: 10px;
+            padding-left: 10px;
+            margin:10px ;
+        }
+        .three{
+            display: flex;
+            
+
+        }
+        .arrow{
+            display: flex;
+            column-gap: 30px;
+            margin-left: auto;
+            padding-left: 50px;
+        }
+        .leftarrow,.rightarrow{
+                    width: 40px;
+                    height: 40px;
+                    background-color: red;
+                    color: black;
+                    font-size: 30px;
+                    border-radius: 50px;
+                    font-weight: 20px;
+                    margin-top: 10px;
+                    
+        }
+        .card{
+            width: 260px;
+            border: 2px solid white;
+            padding-left: 2px;
+           
+        }
+        .card-body{
+            background-color: aliceblue;
+        }
+        .card-body .price{
+            color: red;
+            font-weight: bold
+        }
+        .trend-card{
+            display: flex;
+            column-gap: 10px;
+            transition: transform 0.5s ease;
+            width: max-content;
+        }
+        .trend-window{
+            overflow-x: auto;
+    scroll-behavior: smooth;
+        }
+        #left:hover,#right:hover{
+            background-color: yellow;
+        }
+        .trend-window::-webkit-scrollbar{
+            display: none;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="one">
+        <div class="two">
+            <h1>Book your dream trip</h1>
+        </div>
+
+        <div class="three">
+            <p>Lock in your 2026 travel plans with Lonely Planet Journeys. Check out our favorite ready-to-book trips, crafted by our team of experts all over the world.</p>
+        <div class="arrow">
+                <h3 class="leftarrow" id="left">&leftarrow;</h3> 
+                <h3 class="rightarrow" id="right">&rightarrow;</h3>
+        </div>
+
+        <div class="trip-cards" id="tripScroll"></div>
+        </div>
+        <div class="trend-window">
+            <div class="trend-card">
+            <div class="card">
+                <div class="card-top">My planet</div>
+                <img src="./ASSERTS/ab3.jpeg" alt="abc" style="width: 260px;">
+                <div class="card-body">
+                    <p class="price">10 DAYS / 9 NIGHTS</p>
+                    <h3 class="trip-title-text">SARDINIA'S SPECTACULAR SERENADE: 10 DAYS ON THE ITALIAN ISLAND</h3>
+                    <p class="trip-price">FROM $4,500 <br><span>per person</span></p>
+                    <button>BOOK NOW</button>
+
+                </div>
+
+           </div>
+
+           <div class="card">
+                <div class="card-top">My planet</div>
+                <img src="./ASSERTS/ab3.jpeg" alt="abc" style="width: 260px;">
+                <div class="card-body">
+                    <p class="price">10 DAYS / 9 NIGHTS</p>
+                    <h3 class="trip-title-text">SARDINIA'S SPECTACULAR SERENADE: 10 DAYS ON THE ITALIAN ISLAND</h3>
+                    <p class="trip-price">FROM $4,500 <br><span>per person</span></p>
+                    <button>BOOK NOW</button>
+
+                </div>
+
+           </div>
+           <div class="card">
+                <div class="card-top">My planet</div>
+                <img src="./ASSERTS/ab3.jpeg" alt="abc" style="width: 260px;">
+                <div class="card-body">
+                    <p class="price">10 DAYS / 9 NIGHTS</p>
+                    <h3 class="trip-title-text">SARDINIA'S SPECTACULAR SERENADE: 10 DAYS ON THE ITALIAN ISLAND</h3>
+                    <p class="trip-price">FROM $4,500 <br><span>per person</span></p>
+                    <button>BOOK NOW</button>
+
+                </div>
+
+           </div>
+           <div class="card">
+                <div class="card-top">My planet</div>
+                <img src="./ASSERTS/ab3.jpeg" alt="abc" style="width: 260px;">
+                <div class="card-body">
+                    <p class="price">10 DAYS / 9 NIGHTS</p>
+                    <h3 class="trip-title-text">SARDINIA'S SPECTACULAR SERENADE: 10 DAYS ON THE ITALIAN ISLAND</h3>
+                    <p class="trip-price">FROM $4,500 <br><span>per person</span></p>
+                    <button>BOOK NOW</button>
+
+                </div>
+
+           </div>
+           <div class="card">
+                <div class="card-top">My planet</div>
+                <img src="./ASSERTS/ab3.jpeg" alt="abc" style="width: 260px;">
+                <div class="card-body">
+                    <p class="price">10 DAYS / 9 NIGHTS</p>
+                    <h3 class="trip-title-text">SARDINIA'S SPECTACULAR SERENADE: 10 DAYS ON THE ITALIAN ISLAND</h3>
+                    <p class="trip-price">FROM $4,500 <br><span>per person</span></p>
+                    <button>BOOK NOW</button>
+
+                </div>
+
+           </div>
+           <div class="card">
+                <div class="card-top">My planet</div>
+                <img src="./ASSERTS/ab3.jpeg" alt="abc" style="width: 260px;">
+                <div class="card-body">
+                    <p class="price">10 DAYS / 9 NIGHTS</p>
+                    <h3 class="trip-title-text">SARDINIA'S SPECTACULAR SERENADE: 10 DAYS ON THE ITALIAN ISLAND</h3>
+                    <p class="trip-price">FROM $4,500 <br><span>per person</span></p>
+                    <button>BOOK NOW</button>
+
+                </div>
+
+           </div>
+
+           <div class="card">
+                <div class="card-top">My planet</div>
+                <img src="./ASSERTS/ab3.jpeg" alt="abc" style="width: 260px;">
+                <div class="card-body">
+                    <p class="price">10 DAYS / 9 NIGHTS</p>
+                    <h3 class="trip-title-text">SARDINIA'S SPECTACULAR SERENADE: 10 DAYS ON THE ITALIAN ISLAND</h3>
+                    <p class="trip-price">FROM $4,500 <br><span>per person</span></p>
+                    <button>BOOK NOW</button>
+
+                </div>
+
+           </div>
+           <div class="card">
+                <div class="card-top">My planet</div>
+                <img src="./ASSERTS/ab3.jpeg" alt="abc" style="width: 260px;">
+                <div class="card-body">
+                    <p class="price">10 DAYS / 9 NIGHTS</p>
+                    <h3 class="trip-title-text">SARDINIA'S SPECTACULAR SERENADE: 10 DAYS ON THE ITALIAN ISLAND</h3>
+                    <p class="trip-price">FROM $4,500 <br><span>per person</span></p>
+                    <button>BOOK NOW</button>
+
+                </div>
+
+           </div>
+           <div class="card">
+                <div class="card-top">My planet</div>
+                <img src="./ASSERTS/ab3.jpeg" alt="abc" style="width: 260px;">
+                <div class="card-body">
+                    <p class="price">10 DAYS / 9 NIGHTS</p>
+                    <h3 class="trip-title-text">SARDINIA'S SPECTACULAR SERENADE: 10 DAYS ON THE ITALIAN ISLAND</h3>
+                    <p class="trip-price">FROM $4,500 <br><span>per person</span></p>
+                    <button>BOOK NOW</button>
+
+                </div>
+
+           </div>
+        </div>
+            
+        </div>
+
+        </div>
+        
+    </div>
+
+<script>
+    const fullscroll=document.querySelector('.trend-window');
+    const leftscroll=document.getElementById('left')
+    const rightscroll=document.getElementById('right')
+    leftscroll.addEventListener("click",()=>{
+        fullscroll.scrollBy({left:-300,behavior:"smooth"})
+    })
+    rightscroll.addEventListener("click",()=>{
+        fullscroll.scrollBy({left:300,behavior:"smooth"})
+    })
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Options</title>
+
+<link rel="stylesheet" href="./details.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+   <!-- ---------------- NAVBAR ---------------- -->
+<div class="navbar">
+    <div class="logo">🌍 Lonely Planet</div>
+
+    <div class="nav-links">
+        <a href="./destination.html">DESTINATIONS</a>
+        <a href="./book.html">BOOKS</a>
+        <a href="./trips.html">TRIPS</a>
+        <a href="./stories.html">STORIES</a>
+    </div>
+
+    <div class="nav-right">
+    <div class="nav-search">
+    <span id="navSearchIcon" style="cursor:pointer;">🔍</span>
+    <input 
+        type="text" 
+        id="navSearchInput" 
+        placeholder="Search destinations, trips..."
+        style="display:none;"
+    >
+</div>
+
+    <span id="showCart">Show Cart</span>
+    <span id="welcomeUser" style="display:none;"></span>
+    <button id="signInBtn" onclick="openSignin()">SIGN IN</button>
+    <button id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+</div>
+
+
+</div>
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+    <h1>Book Your Next Adventure</h1>
+</div>
+
+<!-- ================= SECTION ================= -->
+<div class="section">
+    <div class="section-inner">
+
+        <h2>Available Trips</h2>
+        <p>Explore our expertly crafted journeys across the world...</p>
+
+        <div class="arrow-controls">
+            <button class="arrow-btn" id="leftBtn">‹</button>
+            <button class="arrow-btn" id="rightBtn">›</button>
+        </div>
+
+        <div class="cards-wrapper" id="cardScroll"></div>
+
+    </div>
+</div>
+
+
+
+<section class="explore-section">
+<h2 class="side-heading">Explore Places</h2>
+
+<div class="arrow-controls">
+    <button id="prev">&#8592;</button>
+    <button id="next">&#8594;</button>
+</div>
+
+<div class="slider-wrapper">
+<div class="cards-track">
+
+<!-- 1–5 -->
+<div class="place-card"><img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34"><div class="card-content"><h3>Paris</h3><span class="country">France</span><p>Eiffel Tower & romance.</p></div></div>
+<div class="place-card"><img src="https://images.unsplash.com/photo-1526481280691-3d5b7e0e6e0d"><div class="card-content"><h3>Rome</h3><span class="country">Italy</span><p>Ancient monuments.</p></div></div>
+<div class="place-card"><img src="https://images.unsplash.com/photo-1534447677768-be436bb09401"><div class="card-content"><h3>New York</h3><span class="country">USA</span><p>City that never sleeps.</p></div></div>
+<div class="place-card"><img src="https://images.unsplash.com/photo-1549692520-acc6669e2f0c"><div class="card-content"><h3>Tokyo</h3><span class="country">Japan</span><p>Tradition meets tech.</p></div></div>
+<div class="place-card"><img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e"><div class="card-content"><h3>London</h3><span class="country">UK</span><p>Royal heritage.</p></div></div>
+
+<!-- 6–10 -->
+<div class="place-card"><img src="https://images.unsplash.com/photo-1526495124232-a04e1849168c"><div class="card-content"><h3>Dubai</h3><span class="country">UAE</span><p>Luxury city.</p></div></div>
+<div class="place-card"><img src="https://images.unsplash.com/photo-1506973035872-a4f23ef8d89d"><div class="card-content"><h3>Sydney</h3><span class="country">Australia</span><p>Opera House.</p></div></div>
+<div class="place-card"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e"><div class="card-content"><h3>Maldives</h3><span class="country">Maldives</span><p>Tropical paradise.</p></div></div>
+<div class="place-card"><img src="https://images.unsplash.com/photo-1506976785307-8732e854ad89"><div class="card-content"><h3>Bangkok</h3><span class="country">Thailand</span><p>Street food & temples.</p></div></div>
+<div class="place-card"><img src="https://images.unsplash.com/photo-1544986581-efac024faf62"><div class="card-content"><h3>Cape Town</h3><span class="country">South Africa</span><p>Mountains & sea.</p></div></div>
+
+<!-- 11–15 -->
+<div class="place-card"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836"><div class="card-content"><h3>Singapore</h3><span class="country">Singapore</span><p>Clean & modern.</p></div></div>
+<div class="place-card"><img src="https://images.unsplash.com/photo-1583241800718-7c9c7c6e1d61"><div class="card-content"><h3>Agra</h3><span class="country">India</span><p>Taj Mahal.</p></div></div>
+<div class="place-card"><img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad"><div class="card-content"><h3>Barcelona</h3><span class="country">Spain</span><p>Art & beaches.</p></div></div>
+<div class="place-card"><img src="https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba"><div class="card-content"><h3>Venice</h3><span class="country">Italy</span><p>Canals & gondolas.</p></div></div>
+<div class="place-card"><img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade"><div class="card-content"><h3>Amsterdam</h3><span class="country">Netherlands</span><p>Canal city.</p></div></div>
+
+<!-- 16–20 -->
+<div class="place-card"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470"><div class="card-content"><h3>Zurich</h3><span class="country">Switzerland</span><p>Alpine beauty.</p></div></div>
+<div class="place-card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"><div class="card-content"><h3>Rio</h3><span class="country">Brazil</span><p>Carnival city.</p></div></div>
+<div class="place-card"><img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1"><div class="card-content"><h3>Istanbul</h3><span class="country">Turkey</span><p>East meets West.</p></div></div>
+<div class="place-card"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c"><div class="card-content"><h3>Los Angeles</h3><span class="country">USA</span><p>Hollywood vibes.</p></div></div>
+<div class="place-card"><img src="https://images.unsplash.com/photo-1548013146-72479768bada"><div class="card-content"><h3>Seoul</h3><span class="country">South Korea</span><p>K-culture hub.</p></div></div>
+
+</div>
+</div>
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h4>Lonely Planet</h4>
+            <p>Our Guides</p>
+            <p>Your Stories</p>
+        </div>
+        <div>
+            <h4>Destinations</h4>
+            <p>Europe</p>
+            <p>Asia</p>
+            <p>Africa</p>
+        </div>
+        <div>
+            <h4>Shop</h4>
+            <p>Guidebooks</p>
+            <p>Maps</p>
+            <p>Travel Gear</p>
+        </div>
+        <div>
+            <h4>About</h4>
+            <p>Company</p>
+            <p>Careers</p>
+            <p>Privacy</p>
+        </div>
+    </div>
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+<script src="./details.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Places</title>
+<link rel="stylesheet" href="./destination.css">
+</head>
+
+<body>
+
+    <!-- ---------------- NAVBAR ---------------- -->
+<div class="navbar">
+    <div class="logo">🌍 Lonely Planet</div>
+
+    <div class="nav-links">
+        <a href="./destination.html">DESTINATIONS</a>
+        <a href="./book.html">BOOKS</a>
+        <a href="./trips.html">TRIPS</a>
+        <a href="./stories.html">STORIES</a>
+    </div>
+
+    <div class="nav-right">
+    <div class="nav-search">
+    <span id="navSearchIcon" style="cursor:pointer;">🔍</span>
+    <input 
+        type="text" 
+        id="navSearchInput" 
+        placeholder="Search destinations, trips..."
+        style="display:none;"
+    >
+</div>
+
+    <span id="showCart">Show Cart</span>
+    <span id="welcomeUser" style="display:none;"></span>
+    <button id="signInBtn" onclick="openSignin()">SIGN IN</button>
+    <button id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+</div>
+
+
+</div>
+
+<!-- HERO SECTION -->
+<div class="hero">
+    <div class="hero-content">
+        
+        <h1>Explore places on Lonely Planet</h1>
+        <p>Eyes On Asia / Stocksy United</p>
+    </div>
+</div>
+
+
+
+
+<!-- MAIN CONTENT -->
+<h1>Explore Places</h1>
+
+<div class="controls">
+    <select id="filterSelect">
+        <option value="all">All Types</option>
+        <option value="region">Regions</option>
+        <option value="country">Countries</option>
+        <option value="city">Cities</option>
+        <option value="neighborhood">Neighborhoods</option>
+    </select>
+
+    <select id="sortSelect">
+        <option value="popular">Most Popular</option>
+        <option value="az">A – Z</option>
+        <option value="za">Z – A</option>
+    </select>
+</div>
+
+<div class="grid" id="placesGrid"></div>
+<div class="pagination" id="pagination"></div>
+
+
+<div class="ad-wrapper">
+    
+    <div class="ad-box">
+        <p class="ad-label">ADVERTISEMENT</p>
+        <img src="./ASSERTS/advaticement.png" alt="">
+    </div>
+
+    <div class="ad-box">
+        <p class="ad-label">ADVERTISEMENT</p>
+        <img src="./ASSERTS/advaticent01.png" alt="">
+    </div>
+
+</div>
+
+
+
+<!-- ⭐ SIGN IN PANEL ⭐ -->
+<div id="signinPanel">
+    <h2>Sign In</h2>
+
+    <input type="text" placeholder="Enter your name">
+    <input type="email" placeholder="Enter your email">
+    <input type="password" placeholder="Enter password">
+
+    <button onclick="createAccount()">Create Account</button>
+    <button class="closeSignin" onclick="closeSignin()">Close</button>
+    
+
+</div>
+
+
+
+<!-- ⭐ CART MODAL ⭐ -->
+<div id="cartModal" class="popup">
+  <h3>Your cart</h3>
+  <div id="cartItems"></div>
+  <p id="cartTotal"></p>
+  <button onclick="closeCart()">Close</button>
+</div>
+
+
+<!-- ========== FOOTER ========== -->
+<footer style="background:#fff; padding:50px 0; border-top:1px solid #ddd; font-family:'Poppins', sans-serif;">
+  <div class="footer-container" style="max-width:1300px; margin:auto; display:flex; flex-wrap:wrap; justify-content:space-between;">
+
+    <!-- LEFT SIDE -->
+    <div style="flex:1; min-width:250px;">
+      <h2 style="font-size:28px; margin-bottom:10px; color:#0056d2;">lonely planet</h2>
+      <p>For Explorers Everywhere</p>
+
+      <h3 style="margin-top:25px;">FOLLOW US</h3>
+     <div style="display:flex; gap:15px; margin:10px 0;">
+  <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" width="28">
+  <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" width="28">
+  <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" width="28">
+  <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" width="28">
+  <img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" width="28">
+</div>
+
+
+      <h3 style="margin-top:25px;">SUBSCRIBE</h3>
+      <p>Get 20% off your first order.</p>
+
+      <input type="email" placeholder="Email address" 
+             style="padding:12px; width:80%; border-radius:25px; border:1px solid #ccc; outline:none;">
+
+      <button style="margin-top:10px; padding:12px 20px; background:#0056d2; color:white; border:none; border-radius:25px; cursor:pointer;">
+        Subscribe now
+      </button>
+
+      <p style="font-size:12px; margin-top:10px;">Subscribe to Lonely Planet newsletters and promotions.<br>
+        Read our <a href="./details.html" style="color:#0056d2;">Privacy Policy</a>.
+      </p>
+    </div>
+
+    <!-- TOP DESTINATIONS -->
+    <div class="footer-col">
+      <h3>TOP DESTINATIONS</h3>
+      <ul>
+        <li>New York City</li>
+        <li>Paris</li>
+        <li>Italy</li>
+        <li>Costa Rica</li>
+        <li>Japan</li>
+        <li>USA</li>
+        <li>Amsterdam</li>
+        <li>Portugal</li>
+        <li>Cancún</li>
+        <li>Chicago</li>
+        <li>England</li>
+        <li>Tokyo</li>
+        <li>France</li>
+        <li>Thailand</li>
+        <li>Ireland</li>
+        <li>Rome</li>
+        <li>London</li>
+        <li>Los Angeles</li>
+        <li>Mexico</li>
+        <li>San Francisco</li>
+      </ul>
+    </div>
+
+    <!-- TRAVEL INTERESTS -->
+    <div class="footer-col">
+      <h3>TRAVEL INTERESTS</h3>
+      <ul>
+        <li>Adventure Travel</li>
+        <li>Art and Culture</li>
+        <li>Beaches, Coasts and Islands</li>
+        <li>Family Holidays</li>
+        <li>Festivals</li>
+        <li>Food and Drink</li>
+        <li>Honeymoon and Romance</li>
+        <li>Road Trips</li>
+        <li>Sustainable Travel</li>
+        <li>Travel on a Budget</li>
+        <li>Wildlife and Nature</li>
+      </ul>
+    </div>
+
+    <!-- SHOP -->
+    <div class="footer-col">
+      <h3>SHOP</h3>
+      <ul>
+        <li>Destination Guides</li>
+        <li>Lonely Planet Kids</li>
+        <li>Lonely Planet Shop</li>
+        <li>Non-English Guides</li>
+      </ul>
+
+      <h3 style="margin-top:25px;">ABOUT US</h3>
+      <ul>
+        <li>About Lonely Planet</li>
+        <li>Contact Us</li>
+        <li>Trade and Advertising</li>
+        <li>Privacy Policy</li>
+        <li>Terms and Conditions</li>
+        <li>Work For Us</li>
+        <li>Write For Us</li>
+        <li>Sitemap</li>
+        <li>Consumer Health Data Privacy Policy</li>
+        <li>Cookie Settings</li>
+        <li>Do Not Sell or Share My Personal Information</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- BOTTOM BAR -->
+  <div style="text-align:center; padding:20px; margin-top:40px; border-top:1px solid #ddd;">
+    © 2025 Lonely Planet. All rights reserved.
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <div class="footer-bottom-left">
+    © 2025 Lonely Planet, a Red Ventures company. All rights reserved. 
+    No part of this site may be reproduced without our written permission.
+  </div>
+
+  <div class="footer-bottom-right">
+    <span class="lang-label">LANGUAGE</span>
+
+    <select class="lang-select">
+      <option>English</option>
+      <option>Spanish</option>
+      <option>French</option>
+      <option>German</option>
+    </select>
+  </div>
+</div>
+
+
+<script src="./cart.js"></script>
+<script src="./destination.js"></script>
+
+
+</body>
+</html>

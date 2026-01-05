@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trips</title>
+   <link rel="stylesheet" href="./trips.css">
+</head>
+<body>
+    
+    <!-- ---------------- NAVBAR ---------------- -->
+<div class="navbar">
+    <div class="logo">🌍 Lonely Planet</div>
+
+    <div class="nav-links">
+        <a href="./destination.html">DESTINATIONS</a>
+        <a href="./book.html">BOOKS</a>
+        <a href="./trips.html">TRIPS</a>
+        <a href="./stories.html">STORIES</a>
+    </div>
+
+    <div class="nav-right">
+    <div class="nav-search">
+    <span id="navSearchIcon" style="cursor:pointer;">🔍</span>
+    <input 
+        type="text" 
+        id="navSearchInput" 
+        placeholder="Search destinations, trips..."
+        style="display:none;"
+    >
+</div>
+
+    <span id="showCart">Show Cart</span>
+    <span id="welcomeUser" style="display:none;"></span>
+    <button id="signInBtn" onclick="openSignin()">SIGN IN</button>
+    <button id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+</div>
+
+
+</div>
+
+  <div class="hero">
+
+    <div class="title-box">
+        WHERE YOUR <br> TRIP BEGINS
+    </div>
+
+    <div class="search-container">
+        <div class="search-box">
+            <input type="text" placeholder="WHAT ARE YOU LOOKING FOR?">
+            🔍
+        </div>
+        <div class="note">✔ Search for destinations like “Japan” or “Porto”</div>
+    </div>
+
+    <div class="bottom-banner">
+        <div class="sale-strip">
+            <span>ON SALE • ON SALE • ON SALE • ON SALE • </span>
+        </div>
+
+        DREAM TRIPS OF THE WORLD <br>
+        <button onclick="openModal()">OPEN</button>
+    </div>
+
+</div>
+
+<section class="ready-travel-section">
+
+    <h2 class="travel-title">Travel with us</h2>
+    <p class="travel-subtitle">
+        Lonely Planet Journeys' collection of ready-to-book itineraries is crafted by our team of experts
+        positioned all over the world. Just pick a destination, and we’ll take care of the rest.
+    </p>
+
+    <!-- Arrow Buttons -->
+    <div class="travel-arrows">
+        <button id="travelLeft" class="travel-arrow">❮</button>
+        <button id="travelRight" class="travel-arrow">❯</button>
+    </div>
+
+    <!-- SLIDER -->
+    <div class="travel-carousel" id="travelCarousel">
+
+        <!-- CARD 1 -->
+        <div class="travel-card">
+            <span class="journeys-tag">LONELY PLANET JOURNEYS</span>
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba">
+            <div class="travel-info">
+                <p class="days">14 DAYS / 13 NIGHTS</p>
+                <h3>Japan’s Golden Route</h3>
+                <p class="price">FROM $6,820 <span>per person</span></p>
+                <button class="travel-btn" onclick="addToCart(201,'Japan’s Golden Route',6820,'assets/images/japan.jpg')">BOOK NOW →</button>
+            </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="travel-card">
+            <span class="journeys-tag">LONELY PLANET JOURNEYS</span>
+            <img src="https://images.unsplash.com/photo-1551522435-1c1e99c39a64">
+            <div class="travel-info">
+                <p class="days">7 DAYS / 6 NIGHTS</p>
+                <h3>Mexico City: Culinary Tour</h3>
+                <p class="price">FROM $2,415 <span>per person</span></p>
+                <button class="travel-btn" onclick="addToCart(201,'Japan’s Golden Route',6820,'assets/images/japan.jpg')">BOOK NOW →</button>
+            </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="travel-card">
+            <span class="journeys-tag">LONELY PLANET JOURNEYS</span>
+            <img src="https://images.unsplash.com/photo-1526129318478-1e1a52b9b9e2">
+            <div class="travel-info">
+                <p class="days">11 DAYS / 10 NIGHTS</p>
+                <h3>Italy: Venice, Rome & Florence</h3>
+                <p class="price">FROM $5,500 <span>per person</span></p>
+                <button class="travel-btn" onclick="addToCart(201,'Japan’s Golden Route',6820,'assets/images/japan.jpg')">BOOK NOW →</button>
+            </div>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="travel-card">
+            <span class="journeys-tag">LONELY PLANET JOURNEYS</span>
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+            <div class="travel-info">
+                <p class="days">12 DAYS / 11 NIGHTS</p>
+                <h3>Vietnam All-Encompassing</h3>
+                <p class="price">FROM $2,224 <span>per person</span></p>
+                <button class="travel-btn" onclick="addToCart(201,'Japan’s Golden Route',6820,'assets/images/japan.jpg')">BOOK NOW →</button>
+            </div>
+        </div>
+
+        <!-- CARD 5 -->
+        <div class="travel-card">
+            <span class="journeys-tag">LONELY PLANET JOURNEYS</span>
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34">
+            <div class="travel-info">
+                <p class="days">13 DAYS / 12 NIGHTS</p>
+                <h3>Paris + French Countryside</h3>
+                <p class="price">FROM $4,130 <span>per person</span></p>
+                <button class="travel-btn" onclick="addToCart(201,'Japan’s Golden Route',6820,'assets/images/japan.jpg')">BOOK NOW →</button>
+            </div>
+        </div>
+
+        <!-- CARD 6 -->
+        <div class="travel-card">
+            <span class="journeys-tag">LONELY PLANET JOURNEYS</span>
+            <img src="https://images.unsplash.com/photo-1531771686035-25f47595c87a">
+            <div class="travel-info">
+                <p class="days">10 DAYS / 9 NIGHTS</p>
+                <h3>New Zealand Adventure</h3>
+                <p class="price">FROM $3,890 <span>per person</span></p>
+                <button class="travel-btn" onclick="addToCart(201,'Japan’s Golden Route',6820,'assets/images/japan.jpg')">BOOK NOW →</button>
+            </div>
+        </div>
+
+        <!-- CARD 7 -->
+        <div class="travel-card">
+            <span class="journeys-tag">LONELY PLANET JOURNEYS</span>
+            <img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98">
+            <div class="travel-info">
+                <p class="days">9 DAYS / 8 NIGHTS</p>
+                <h3>Thailand Cultural Escape</h3>
+                <p class="price">FROM $1,990 <span>per person</span></p>
+                <button class="travel-btn" onclick="addToCart(201,'Japan’s Golden Route',6820,'assets/images/japan.jpg')">BOOK NOW →</button>
+            </div>
+        </div>
+
+        <!-- CARD 8 -->
+        <div class="travel-card">
+            <span class="journeys-tag">LONELY PLANET JOURNEYS</span>
+            <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff">
+            <div class="travel-info">
+                <p class="days">15 DAYS / 14 NIGHTS</p>
+                <h3>China Land of Wonders</h3>
+                <p class="price">FROM $4,650 <span>per person</span></p>
+                <button class="travel-btn" onclick="addToCart(201,'Japan’s Golden Route',6820,'assets/images/japan.jpg')">BOOK NOW →</button>
+            </div>
+        </div>
+
+        <!-- CARD 9 -->
+        <div class="travel-card">
+            <span class="journeys-tag">LONELY PLANET JOURNEYS</span>
+            <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429">
+            <div class="travel-info">
+                <p class="days">8 DAYS / 7 NIGHTS</p>
+                <h3>Spain: Vibrant Cities Tour</h3>
+                <p class="price">FROM $3,200 <span>per person</span></p>
+                <button class="travel-btn" onclick="addToCart(201,'Japan’s Golden Route',6820,'assets/images/japan.jpg')">BOOK NOW →</button>
+            </div>
+        </div>
+
+        <!-- CARD 10 -->
+        <div class="travel-card">
+            <span class="journeys-tag">LONELY PLANET JOURNEYS</span>
+            <img src="https://images.unsplash.com/photo-1505764706515-aa95265c5c3e">
+            <div class="travel-info">
+                <p class="days">6 DAYS / 5 NIGHTS</p>
+                <h3>USA: Western Road Trip</h3>
+                <p class="price">FROM $2,980 <span>per person</span></p>
+                <button class="travel-btn" onclick="addToCart(201,'Japan’s Golden Route',6820,'assets/images/japan.jpg')">BOOK NOW →</button>
+            </div>
+        </div>
+
+        <!-- CARD 11 -->
+        <div class="travel-card">
+            <span class="journeys-tag">LONELY PLANET JOURNEYS</span>
+            <img src="https://images.unsplash.com/photo-1500048993959-d23a436266cf">
+            <div class="travel-info">
+                <p class="days">8 DAYS / 7 NIGHTS</p>
+                <h3>Egypt: Nile & Pyramids</h3>
+                <p class="price">FROM $3,780 <span>per person</span></p>
+                <button class="travel-btn " onclick="addToCart(201,'Japan’s Golden Route',6820,'assets/images/japan.jpg')">BOOK NOW →</button>
+            </div>
+        </div>
+
+        <!-- CARD 12 -->
+        <div class="travel-card">
+            <span class="journeys-tag">LONELY PLANET JOURNEYS</span>
+            <img src="https://images.unsplash.com/photo-1533636721364-a23f1cc4f3ad">
+            <div class="travel-info">
+                <p class="days">9 DAYS / 8 NIGHTS</p>
+                <h3>Australia: East Coast Tour</h3>
+                <p class="price">FROM $4,980 <span>per person</span></p>
+                <button class="travel-btn" onclick="addToCart(201,'Japan’s Golden Route',6820,'assets/images/japan.jpg')">BOOK NOW →</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="trending-section">
+
+    <div class="trending-header">
+        <span class="left-text">TRENDING DESTINATIONS</span>
+        <span class="right-text">MAKE THE TRIP YOUR OWN</span>
+    </div>
+
+    <div class="trending-wrapper">
+
+        <!-- CARD 1 -->
+        <div class="t-card">
+            <img src="./ASSERTS/ab3.jpeg" alt="">
+            <div class="t-content">
+                <p class="small">EXPLORE</p>
+                <h2>JAPAN</h2>
+                <button class="t-btn">START PLANNING →</button>
+            </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="t-card">
+            <img src="./ASSERTS/ab2.jpeg" alt="">
+            <div class="t-content">
+                <p class="small">EXPERIENCE</p>
+                <h2>ITALY</h2>
+                <button class="t-btn">START PLANNING →</button>
+            </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="t-card">
+            <img src="./ASSERTS/ab3.jpeg" alt="">
+            <div class="t-content">
+                <p class="small">ESCAPE TO</p>
+                <h2>ARGENTINA</h2>
+                <button class="t-btn">START PLANNING →</button>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+   <section class="unique-section">
+
+    <div class="unique-header">
+        <h2>Unique experiences you can't get anywhere else</h2>
+        <span class="header-right">SNAPSHOTS FROM OUR TRAVELERS</span>
+    </div>
+
+    <!-- SLIDER -->
+    <div class="unique-carousel" id="uniqueCarousel">
+
+        <img src="https://images.unsplash.com/photo-1603415526960-f7e0328e39a2?auto=format&w=900" class="u-img">
+        <img src="https://images.unsplash.com/photo-1602526216039-1911e0f52d5f?auto=format&w=900" class="u-img">
+        <img src="https://images.unsplash.com/photo-1508261303786-6c807c6590eb?auto=format&w=900" class="u-img">
+        <img src="https://images.unsplash.com/photo-1533577116850-9cc66cad8a9b?auto=format&w=900" class="u-img">
+        <img src="https://images.unsplash.com/photo-1602526216075-67f52c16e491?auto=format&w=900" class="u-img">
+        <img src="https://images.unsplash.com/photo-1507041957456-9c397ce39c97?auto=format&w=900" class="u-img">
+         <img src="https://images.unsplash.com/photo-1507041957456-9c397ce39c97?auto=format&w=900" class="u-img">
+
+    <!-- 7 -->
+    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&w=900" class="u-img">
+
+    <!-- 8 -->
+    <img src="https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&w=900" class="u-img">
+
+    <!-- 9 -->
+    <img src="https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?auto=format&w=900" class="u-img">
+
+    <!-- 10 -->
+    <img src="https://images.unsplash.com/photo-1519817650390-64a93db511aa?auto=format&w=900" class="u-img">
+
+    <!-- 11 -->
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&w=900" class="u-img">
+
+
+     <img src="https://images.unsplash.com/photo-1507041957456-9c397ce39c97?auto=format&w=900" class="u-img">
+
+    <!-- 7 -->
+    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&w=900" class="u-img">
+
+    <!-- 8 -->
+    <img src="https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&w=900" class="u-img">
+
+    <!-- 9 -->
+    <img src="https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?auto=format&w=900" class="u-img">
+
+    <!-- 10 -->
+    <img src="https://images.unsplash.com/photo-1519817650390-64a93db511aa?auto=format&w=900" class="u-img">
+
+    <!-- 11 -->
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&w=900" class="u-img">
+
+     <img src="https://images.unsplash.com/photo-1507041957456-9c397ce39c97?auto=format&w=900" class="u-img">
+
+    <!-- 7 -->
+    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&w=900" class="u-img">
+
+    <!-- 8 -->
+    <img src="https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&w=900" class="u-img">
+
+    <!-- 9 -->
+    <img src="https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?auto=format&w=900" class="u-img">
+
+    <!-- 10 -->
+    <img src="https://images.unsplash.com/photo-1519817650390-64a93db511aa?auto=format&w=900" class="u-img">
+
+    <!-- 11 -->
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&w=900" class="u-img">
+
+    </div>
+
+    <!-- CAPTION -->
+    <p class="unique-caption">
+        Sana Javeri and her brother riding bicycles through the rice fields in Cẩm Kim, Vietnam
+    </p>
+
+    <!-- NAV -->
+    <div class="unique-nav">
+        <button id="uniquePrev" class="nav-btn">← PREV</button>
+        <button id="uniqueNext" class="nav-btn">NEXT →</button>
+    </div>
+
+</section>
+
+<!-- TESTIMONIAL SECTION -->
+<section class="testimonial-section">
+
+    <div class="testimonial-left">
+        <p class="review-tag">OVER 400 ★★★★★ REVIEWS</p>
+
+        <p class="review-text">
+            "Nothing was ever out of the question for these professionals at Lonely Planet 
+            Journeys. I will never try to plan a vacation on my own again" 
+            <span class="review-author">– Pam, Croatia</span>
+        </p>
+
+        <button class="review-btn">HEAR FROM OUR TRAVELERS →</button>
+    </div>
+
+    <div class="testimonial-right">
+        <img src="./ASSERTS/t3.avif" alt="globe">
+    </div>
+
+</section>
+
+
+<!-- READY TO TRAVEL SECTION -->
+<section class="travel-section">
+
+    <div class="travel-left">
+        <p class="travel-tag">OVER 70 DESTINATIONS</p>
+
+        <h2 class="travel-title">READY TO TRAVEL?</h2>
+
+        <p class="travel-desc">
+            Take our questionnaire and talk to an expert. It’s completely free until you lock in your itinerary.
+        </p>
+
+        <button class="travel-btn">START PLANNING →</button>
+    </div>
+
+    <div class="travel-right">
+        <img src="./ASSERTS/t1.avif" alt="Safari">
+    </div>
+
+</section>
+
+<!-- BLUE SUBSCRIBE SECTION -->
+<section class="subscribe-section">
+
+    <div class="pink-label">OUR GUIDES. <br> YOUR STORIES.</div>
+
+    <h2>WANT MORE TRAVEL INSPIRATION?</h2>
+    <p class="sub-text">
+        Get discounts, advice and the latest trends delivered to your inbox.
+    </p>
+
+    <div class="subscribe-box">
+        <input type="email" placeholder="ENTER YOUR EMAIL">
+        <button>SUBSCRIBE NOW</button>
+    </div>
+
+    <p class="policy">
+        Subscribe to our newsletters and promotions. Read our 
+        <a href="#">Privacy Policy</a>.
+    </p>
+
+</section>
+
+
+
+<!-- FOOTER SECTION -->
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <!-- LEFT COLUMN -->
+        <div class="footer-left">
+
+            <div class="footer-logo">
+                <h2>lonely planet</h2>
+                <p>OUR GUIDES. YOUR STORIES.</p>
+            </div>
+
+            <h4>Follow us</h4>
+            <div class="socials">
+                <span>📘</span>
+                <span>📸</span>
+                <span>🐦</span>
+                <span>▶️</span>
+                <span>📌</span>
+            </div>
+
+            <h4>Join our Newsletter</h4>
+            <p>Get exclusive discounts & more!</p>
+
+            <div class="newsletter">
+                <input type="email" placeholder="EMAIL ADDRESS">
+                <button>SIGN UP</button>
+            </div>
+
+            <p class="policy-small">
+                Subscribe to Lonely Planet newsletters and promotions.<br>
+                Read our <a href="#">Privacy Policy</a>.
+            </p>
+
+        </div>
+
+
+
+        <!-- LINKS SECTION -->
+        <div class="footer-links">
+
+            <div class="col">
+                <h4>TOP DESTINATIONS</h4>
+                <a>New York City</a>
+                <a>Paris</a>
+                <a>Italy</a>
+                <a>Costa Rica</a>
+                <a>Japan</a>
+                <a>USA</a>
+                <a>Amsterdam</a>
+                <a>Portugal</a>
+                <a>Cancún</a>
+                <a>Chicago</a>
+                <a>England</a>
+                <a>Tokyo</a>
+                <a>France</a>
+            </div>
+
+            <div class="col">
+                <h4>TRAVEL INTERESTS</h4>
+                <a>Adventure Travel</a>
+                <a>Art and Culture</a>
+                <a>Beaches & Islands</a>
+                <a>Family Holidays</a>
+                <a>Festivals</a>
+                <a>Food and Drink</a>
+                <a>Romantic Trips</a>
+                <a>Sustainable Travel</a>
+                <a>Travel on a Budget</a>
+                <a>Wildlife & Nature</a>
+            </div>
+
+            <div class="col">
+                <h4>SHOP</h4>
+                <a>Destination Guides</a>
+                <a>Lonely Planet Kids</a>
+                <a>Travel Books</a>
+                <a>Non-English Guides</a>
+            </div>
+
+            <div class="col">
+                <h4>ABOUT US</h4>
+                <a>About Lonely Planet</a>
+                <a>Contact Us</a>
+                <a>Advertising</a>
+                <a>Privacy Policy</a>
+                <a>Terms & Conditions</a>
+                <a>Work For Us</a>
+                <a>Write For Us</a>
+                <a>Sitemap</a>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- BOTTOM FOOTER -->
+    <div class="footer-bottom">
+
+        <div class="language-box">
+            <span>LANGUAGE: ENGLISH</span>
+            <span>🌐</span>
+        </div>
+
+        <p class="copyright">
+            © 2025 Lonely Planet, a Red Ventures company. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script src="./cart.js"></script>
+<script src="./trips.js"></script>
+
+</body>
+</html>

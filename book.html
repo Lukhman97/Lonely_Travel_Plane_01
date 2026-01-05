@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Lonely Planet - Holiday Offer (fixed)</title>
+
+<link rel="stylesheet" href="./book.css">
+</head>
+
+<body>
+    <!-- ---------------- NAVBAR ---------------- -->
+<div class="navbar">
+    <div class="logo">🌍 Lonely Planet</div>
+
+    <div class="nav-links">
+        <a href="./destination.html">DESTINATIONS</a>
+        <a href="./book.html">BOOKS</a>
+        <a href="./trips.html">TRIPS</a>
+        <a href="./stories.html">STORIES</a>
+    </div>
+
+    <div class="nav-right">
+    <div class="nav-search">
+    <span id="navSearchIcon" style="cursor:pointer;">🔍</span>
+    <input 
+        type="text" 
+        id="navSearchInput" 
+        placeholder="Search destinations, trips..."
+        style="display:none;"
+    >
+</div>
+
+    <span id="showCart">Show Cart</span>
+    <span id="welcomeUser" style="display:none;"></span>
+    <button id="signInBtn" onclick="openSignin()">SIGN IN</button>
+    <button id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+</div>
+
+
+</div>
+  <!-- HERO -->
+  <section id="heroSection" class="hero">
+    <div class="hero-left">
+      <h4>LAST CALL FOR HOLIDAY GIFTS</h4>
+      <h1>15% off your order</h1>
+      <p>USE CODE <strong>FINAL15</strong></p>
+      <button>GO, GO, GIFT! →</button>
+      <p class="small-note">*Offer valid until 12/24/25 at 11:59pm EST. Exclusions apply. To redeem, enter FINAL15 at checkout.</p>
+    </div>
+
+    <div class="hero-right">
+      <img class="book japan" src="https://i.ibb.co/k6RPLHb/japan-book.png" alt="Japan book">
+      <img class="book italy" src="https://i.ibb.co/7gmX9df/italy-book.png" alt="Italy book">
+    </div>
+
+    <div class="slider-footer">← PREV ——— NEXT →</div>
+  </section>
+
+  <button id="colorBtn" class="color-btn">Change Background</button>
+
+  <!-- GIFT SLIDER (dark) -->
+  <section class="gift-section">
+    <div class="gift-top">
+      <div>
+        <h2>The perfect last-minute gifts</h2>
+        <p class="subtitle">Discover the season’s best eBooks with instant digital delivery — no wrapping required.</p>
+      </div>
+      <div style="text-align:right;">
+        <!-- optional right header -->
+      </div>
+    </div>
+
+    <div class="slider-header">
+      <div></div>
+      <a href="./details.html" style="color:rgba(255,255,255,0.9); font-weight:700; text-decoration:none;">VIEW ALL</a>
+      <div class="slider-arrows">
+        <button id="prevBtn" aria-label="prev">←</button>
+        <button id="nextBtn" aria-label="next">→</button>
+      </div>
+    </div>
+
+    <div class="slider-window">
+      <div class="book-slider" id="bookSlider">
+        <!-- Cards (10) -->
+        <div class="book-card">
+          <div class="tag">USE FINAL15</div>
+          <img src="https://picsum.photos/id/101/500/300" alt="">
+          <p class="book-type">EBOOK</p>
+          <p class="book-title">Europe</p>
+          <p class="price-row">Rs. 1,360 <del>1,600</del></p>
+          <button class="add-cart-btn">+ ADD TO CART</button>
+        </div>
+
+        <div class="book-card">
+          <div class="tag">USE FINAL15</div>
+          <img src="https://picsum.photos/id/102/500/300" alt="">
+          <p class="book-type">EBOOK</p>
+          <p class="book-title">Indonesia</p>
+          <p class="price-row">Rs. 1,360 <del>1,600</del></p>
+          <button class="add-cart-btn">+ ADD TO CART</button>
+        </div>
+
+        <div class="book-card">
+          <div class="tag">USE FINAL15</div>
+          <img src="https://picsum.photos/id/103/500/300" alt="">
+          <p class="book-type">EBOOK</p>
+          <p class="book-title">Caribbean</p>
+          <p class="price-row">Rs. 1,445 <del>1,700</del></p>
+          <button class="add-cart-btn">+ ADD TO CART</button>
+        </div>
+
+        <div class="book-card">
+          <div class="tag">USE FINAL15</div>
+          <img src="https://picsum.photos/id/104/500/300" alt="">
+          <p class="book-type">EBOOK</p>
+          <p class="book-title">Oman, UAE</p>
+          <p class="price-row">Rs. 1,445 <del>1,700</del></p>
+          <button class="add-cart-btn">+ ADD TO CART</button>
+        </div>
+
+        <div class="book-card">
+          <div class="tag">USE FINAL15</div>
+          <img src="https://picsum.photos/id/105/500/300" alt="">
+          <p class="book-type">EBOOK</p>
+          <p class="book-title">France</p>
+          <p class="price-row">Rs. 1,445 <del>1,700</del></p>
+          <button class="add-cart-btn">+ ADD TO CART</button>
+        </div>
+
+        <div class="book-card">
+          <div class="tag">USE FINAL15</div>
+          <img src="https://picsum.photos/id/106/500/300" alt="">
+          <p class="book-type">EBOOK</p>
+          <p class="book-title">Japan</p>
+          <p class="price-row">Rs. 1,445 <del>1,700</del></p>
+          <button class="add-cart-btn">+ ADD TO CART</button>
+        </div>
+
+        <div class="book-card">
+          <div class="tag">USE FINAL15</div>
+          <img src="https://picsum.photos/id/107/500/300" alt="">
+          <p class="book-type">EBOOK</p>
+          <p class="book-title">Thailand</p>
+          <p class="price-row">Rs. 1,445 <del>1,700</del></p>
+          <button class="add-cart-btn">+ ADD TO CART</button>
+        </div>
+
+        <div class="book-card">
+          <div class="tag">USE FINAL15</div>
+          <img src="https://picsum.photos/id/108/500/300" alt="">
+          <p class="book-type">EBOOK</p>
+          <p class="book-title">Taiwan</p>
+          <p class="price-row">Rs. 1,190 <del>1,400</del></p>
+          <button class="add-cart-btn">+ ADD TO CART</button>
+        </div>
+
+        <div class="book-card">
+          <div class="tag">USE FINAL15</div>
+          <img src="https://picsum.photos/id/109/500/300" alt="">
+          <p class="book-type">EBOOK</p>
+          <p class="book-title">USA</p>
+          <p class="price-row">Rs. 1,600 <del>1,900</del></p>
+          <button class="add-cart-btn">+ ADD TO CART</button>
+        </div>
+
+        <div class="book-card">
+          <div class="tag">USE FINAL15</div>
+          <img src="https://picsum.photos/id/110/500/300" alt="">
+          <p class="book-type">EBOOK</p>
+          <p class="book-title">S. Korea</p>
+          <p class="price-row">Rs. 1,350 <del>1,600</del></p>
+          <button class="add-cart-btn">+ ADD TO CART</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- spacer between sections -->
+  <div class="spacer" aria-hidden="true"></div>
+
+  <!-- DESTINATION GUIDES -->
+  <section class="container" aria-label="Destination Guides">
+    <div class="left-panel">
+      <p class="small-meta">TRENDING &amp; BEST-SELLERS</p>
+      <h2 class="title">Destination Guides</h2>
+      <p class="subtitle">Discover the world through the eyes of Lonely Planet’s network of global travel writers with our curated selection of guidebooks designed to help you plan unforgettable trips.</p>
+
+      <div class="destination-item active" data-img="japan"><span>1</span> JAPAN</div>
+      <div class="destination-item" data-img="thailand"><span>2</span> THAILAND</div>
+      <div class="destination-item" data-img="china"><span>3</span> CHINA</div>
+      <div class="destination-item" data-img="nz"><span>4</span> NEW ZEALAND</div>
+      <div class="destination-item" data-img="vietnam"><span>5</span> VIETNAM</div>
+      <div class="destination-item" data-img="mexico"><span>6</span> MEXICO</div>
+      <div class="destination-item" data-img="italy"><span>7</span> ITALY</div>
+      <div class="destination-item" data-img="portugal"><span>8</span> PORTUGAL</div>
+    </div>
+
+    <div id="bgPanel" class="right-panel" style="background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&w=1600');">
+      <img id="bookImg" class="book-img" src="https://cdn.shopify.com/s/files/1/0507/4658/5843/products/JP_TG_1.jpg" alt="book cover">
+    </div>
+  </section>
+
+
+
+  
+<h1>Shop by Collection</h1>
+
+<div class="wrapper">
+  <button id="leftBtn" class="slide-btn" aria-label="previous">‹</button>
+  <button id="rightBtn" class="slide-btn" aria-label="next">›</button>
+
+  <div class="viewport">
+    <div class="collection-container" id="cardSlider">
+      <!-- Card 1 -->
+      <div class="collection-box bg-blue">
+        <div class="image-slider">
+          <img src="https://picsum.photos/500/500?random=1" class="active" />
+          <img src="https://picsum.photos/500/500?random=11" />
+          <img src="https://picsum.photos/500/500?random=21" />
+        </div>
+        <div class="label">COLLECTION</div>
+        <div class="title">BEST GIFTS<br>FOR FOOD<br>LOVERS</div>
+        <button class="collection-btn">SEE COLLECTION →</button>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="collection-box bg-grey">
+        <div class="image-slider">
+          <img src="https://picsum.photos/500/500?random=2" class="active" />
+          <img src="https://picsum.photos/500/500?random=12" />
+          <img src="https://picsum.photos/500/500?random=22" />
+        </div>
+        <div class="label">COLLECTION</div>
+        <div class="title">BEST GIFTS<br>FOR CITY<br>LOVERS</div>
+        <button class="collection-btn">SEE COLLECTION →</button>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="collection-box bg-pink">
+        <div class="image-slider">
+          <img src="https://picsum.photos/500/500?random=3" class="active" />
+          <img src="https://picsum.photos/500/500?random=13" />
+          <img src="https://picsum.photos/500/500?random=23" />
+        </div>
+        <div class="label">COLLECTION</div>
+        <div class="title">BEST GIFTS<br>FOR OUTDOOR<br>LOVERS</div>
+        <button class="collection-btn">SEE COLLECTION →</button>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="collection-box bg-green">
+        <div class="label">COLLECTION</div>
+        <div class="title">GIFTS FOR<br>ANIMAL<br>LOVERS</div>
+        <button class="collection-btn">SEE COLLECTION →</button>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="collection-box bg-yellow">
+        <div class="label">COLLECTION</div>
+        <div class="title">GIFTS FOR<br>TRAVEL<br>LOVERS</div>
+        <button class="collection-btn">SEE COLLECTION →</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="lp-insider-section">
+    
+    <div class="insider-left">
+        <p class="insider-tag">LP INSIDERS</p>
+        <h2 class="insider-title">More books for your buck.</h2>
+        <p class="insider-subtitle">GET A FREE TRAVEL GUIDEBOOK EACH YEAR + MORE</p>
+    </div>
+
+    <div class="insider-right">
+        <button class="insider-btn">JOIN&nbsp;&nbsp; LP&nbsp; INSIDER →</button>
+    </div>
+
+</div>
+
+
+<section class="gift-section">
+
+    <div class="gift-header">
+        <h2>Gifts & Inspiration</h2>
+        <a href="./details.html" class="view-all">VIEW ALL</a>
+    </div>
+
+    <p class="gift-desc">
+        Discover the world through the eyes of Lonely Planet’s network of global travel writers with our curated selection 
+        of guidebooks designed to help you plan unforgettable trips.
+    </p>
+
+    <div class="arrow-controls">
+       <button class="arrow-btn" id="giftLeft">❮</button>
+<button class="arrow-btn" id="giftRight">❯</button>
+
+    </div>
+
+    <div class="gift-carousel" id="giftCarousel">
+
+        <!-- 10 Cards -->
+        <div class="gift-card">
+            <span class="tag">USE FINAL15 FOR 15% OFF</span>
+            <img src="./ASSERTS/k1.webp">
+            <p class="type">BOOK</p>
+            <h3>The Mediterranean (Hardcover)</h3>
+            <p class="price">Rs. 3,910 <span class="old">Rs. 4,600</span></p>
+            <button class="add-btn"  onclick="addToCart(201,'Japan’s Golden Route',6820,'assets/images/japan.jpg')">+ ADD TO CART</button>
+        </div>
+
+        <div class="gift-card">
+            <span class="tag">USE FINAL15 FOR 15% OFF</span>
+            <img src="./ASSERTS/k2.webp">
+            <p class="type">BOOK</p>
+            <h3>Art Destinations</h3>
+            <p class="price">Rs. 3,570 <span class="old">Rs. 4,200</span></p>
+            <button class="add-btn" onclick="addToCart(201,'Japan’s Golden Route',6820,'assets/images/japan.jpg')">+ ADD TO CART</button>
+        </div>
+
+        <div class="gift-card">
+            <span class="tag">USE FINAL15 FOR 15% OFF</span>
+            <img src="./ASSERTS/k3.we">
+            <p class="type">BOOK</p>
+            <h3>Journey Camino De Santiago</h3>
+            <p class="price">Rs. 2,125 <span class="old">Rs. 2,500</span></p>
+            <button class="add-btn" onclick="addToCart(201,'Japan’s Golden Route',6820,'assets/images/japan.jpg')">+ ADD TO CART</button>
+        </div>
+
+        <div class="gift-card">
+            <span class="tag">USE FINAL15 FOR 15% OFF</span>
+            <img src="./ASSERTS/k4.webp">
+            <p class="type">BOOK</p>
+            <h3>Journey Route 66</h3>
+            <p class="price">Rs. 2,125 <span class="old">Rs. 2,500</span></p>
+            <button class="add-btn" onclick="addToCart(201,'Japan’s Golden Route',6820,'assets/images/japan.jpg')">+ ADD TO CART</button>
+        </div>
+
+        <div class="gift-card">
+            <span class="tag">USE FINAL15 FOR 15% OFF</span>
+            <img src="./ASSERTS/k5.webp">
+            <p class="type">BOOK</p>
+            <h3>Epic Train Trips of the World</h3>
+            <p class="price">Rs. 3,145 <span class="old">Rs. 3,700</span></p>
+            <button class="add-btn" onclick="addToCart(201,'Japan’s Golden Route',6820,'assets/images/japan.jpg')">+ ADD TO CART</button>
+        </div>
+
+        <div class="gift-card">
+            <span class="tag">BESTSELLER</span>
+            <img src="./ASSERTS/k6.webp">
+            <p class="type">BOOK</p>
+            <h3>Ultimate Travel List</h3>
+            <p class="price">Rs. 2,850 <span class="old">Rs. 3,300</span></p>
+            <button class="add-btn" onclick="addToCart(201,'Japan’s Golden Route',6820,'assets/images/japan.jpg')">+ ADD TO CART</button>
+        </div>
+
+        <div class="gift-card">
+            <span class="tag">NEW</span>
+            <img src="./ASSERTS/k7.webp">
+            <p class="type">BOOK</p>
+            <h3>Italy Travel Guide</h3>
+            <p class="price">Rs. 1,450 <span class="old">Rs. 1,700</span></p>
+            <button class="add-btn" onclick="addToCart(201,'Japan’s Golden Route',6820,'assets/images/japan.jpg')">+ ADD TO CART</button>
+        </div>
+
+        <div class="gift-card">
+            <span class="tag">SALE</span>
+            <img src="./ASSERTS/k8.webp">
+            <p class="type">BOOK</p>
+            <h3>Japan Travel Guide</h3>
+            <p class="price">Rs. 1,980 <span class="old">Rs. 2,400</span></p>
+            <button class="add-btn" onclick="addToCart(201,'Japan’s Golden Route',6820,'assets/images/japan.jpg')">+ ADD TO CART</button>
+        </div>
+
+        <div class="gift-card">
+            <span class="tag">HOT PICK</span>
+            <img src="./ASSERTS/k9.webp">
+            <p class="type">BOOK</p>
+            <h3>Lonely Planet USA Guide</h3>
+            <p class="price">Rs. 2,450 <span class="old">Rs. 2,900</span></p>
+            <button class="add-btn" onclick="addToCart(201,'Japan’s Golden Route',6820,'assets/images/japan.jpg')">+ ADD TO CART</button>
+        </div>
+
+        <div class="gift-card">
+            <span class="tag">LIMITED</span>
+            <img src="./ASSERTS/ab2.jpeg">
+            <p class="type">BOOK</p>
+            <h3>Europe on a Budget</h3>
+            <p class="price">Rs. 1,999 <span class="old">Rs. 2,300</span></p>
+            <button class="add-btn" onclick="addToCart(201,'Japan’s Golden Route',6820,'assets/images/japan.jpg')">+ ADD TO CART</button>
+        </div>
+
+    </div>
+</section>
+
+
+    <!-- STORIES / JOURNEYS SECTION -->
+<section class="stories-journeys">
+    
+    <div class="section-header">
+        <span>EVERY JOURNEY BEGINS WITH THE FIRST STEP.__________________________________________________________________</span>
+        <span>WHERE DO YOU WANT TO GO?</span>
+    </div>
+
+    <div class="sj-wrapper">
+        
+        <!-- LEFT CARD -->
+        <div class="sj-card">
+            <img src="https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&w=1600" alt="">
+            
+            <div class="sj-content">
+                <p class="small">READ</p>
+                <h2 class="title">STORIES</h2>
+                <button class="sj-btn">FIND INSPIRATION →</button>
+            </div>
+        </div>
+
+        <!-- RIGHT CARD -->
+        <div class="sj-card">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&w=1600" alt="">
+            
+            <div class="sj-content">
+                <p class="small">EXPLORE</p>
+                <h2 class="title">JOURNEYS</h2>
+                <button class="sj-btn">BOOK A TRIP →</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+ <footer class="lp-footer">
+
+    <div class="footer-top">
+
+        <!-- Left Section -->
+        <div class="footer-left">
+            <div class="footer-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Lonely_Planet_logo.svg/512px-Lonely_Planet_logo.svg.png" alt="Lonely Planet" />
+                <p class="tagline">OUR GUIDES. YOUR STORIES.</p>
+            </div>
+
+            <hr>
+
+            <h4>Follow us</h4>
+            <div class="social-icons">
+                <i>📘</i>
+                <i>📸</i>
+                <i>🐦</i>
+                <i>▶️</i>
+                <i>📌</i>
+            </div>
+
+            <hr>
+
+            <h4>Join our Newsletter</h4>
+            <p>Get exclusive discounts & more!</p>
+
+            <input type="email" placeholder="EMAIL ADDRESS" class="email-input">
+
+            <button class="signup-btn">SIGN UP</button>
+
+            <p class="policy">
+                Subscribe to Lonely Planet newsletters and promotions.
+                Read our <a href="./details.html">Privacy Policy</a>.
+            </p>
+        </div>
+
+        <!-- Right Columns -->
+        <div class="footer-columns">
+
+            <div class="col">
+                <h4>DESTINATIONS</h4>
+                <a href="./details.html">Europe</a>
+                <a href="./details.html">Asia</a>
+                <a href="./details.html">North America</a>
+                <a href="./details.html">South America</a>
+                <a href="./details.html">Africa</a>
+                <a href="./details.html">Middle East</a>
+                <a href="./details.html">Australia & the Pacific</a>
+                <a href="./details.html">Caribbean</a>
+            </div>
+
+            <div class="col">
+                <h4>PRODUCTS</h4>
+                <a href="./details.html">Guidebooks</a>
+                <a href="./details.html">Maps</a>
+                <a href="./details.html">Outdoor Adventures</a>
+                <a href="./details.html">Epic Guides</a>
+                <a href="./details.html">Food & Drink</a>
+                <a href="./details.html">Gifts & Inspiration</a>
+                <a href="./details.html">Language Guides</a>
+                <a href="./details.html">Lonely Planet Kids</a>
+                <a href="./details.html">Lonely Planet Insider</a>
+            </div>
+
+            <div class="col">
+                <h4>TOP COUNTRIES</h4>
+                <a href="/details.html">USA</a>
+                <a href="./details.html">Italy</a>
+                <a href="./details.html">Spain</a>
+                <a href="./details.html">France</a>
+                <a href="./details.html">Canada</a>
+            </div>
+
+            <div class="col">
+                <h4>ABOUT US</h4>
+                <a href="./details.html">About Lonely Planet</a>
+                <a href="./details.html">Accessibility Statement</a>
+                <a href="./details.html">Contact Us</a>
+                <a href="./details.html">FAQs</a>
+                <a href="./details.html">Return Policy</a>
+                <a href="./details.html">Privacy Policy</a>
+                <a href="./details.html">Volume Orders</a>
+            </div>
+
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="footer-bottom">
+        <p>© 2025 Lonely Planet, a Red Ventures company. All rights reserved.</p>
+
+        <button class="country-btn">INDIA (INR ₹)</button>
+    </div>
+
+</footer>
+<script src="./cart.js"></script>
+
+<script src="./book.js"></script>
+</body>
+</html>

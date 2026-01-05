@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Page</title>
+
+    <link rel="stylesheet" href="./index.css">
+</head>
+
+<body>
+
+<!-- ---------------- NAVBAR ---------------- -->
+<div class="navbar">
+    <div class="logo">🌍 Lonely Planet</div>
+
+    <div class="nav-links">
+        <a href="./destination.html">DESTINATIONS</a>
+        <a href="./book.html">BOOKS</a>
+        <a href="./trips.html">TRIPS</a>
+        <a href="./stories.html">STORIES</a>
+    </div>
+
+    <div class="nav-right">
+    <div class="nav-search">
+    <span id="navSearchIcon" style="cursor:pointer;">🔍</span>
+    <input 
+        type="text" 
+        id="navSearchInput" 
+        placeholder="Search destinations, trips..."
+        style="display:none;"
+    >
+</div>
+
+    <span id="showCart">Show Cart</span>
+    <span id="welcomeUser" style="display:none;"></span>
+    <button id="signInBtn" onclick="openSignin()">SIGN IN</button>
+    <button id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+</div>
+
+
+</div>
+
+<!-- ---------------- HERO SECTION ---------------- -->
+<div class="hero">
+
+    <div class="title-box">
+        WHERE YOUR <br> TRIP BEGINS
+    </div>
+
+    <div class="search-container">
+       <div class="search-box">
+    <input 
+        type="text" 
+        id="searchInput" 
+        placeholder="WHAT ARE YOU LOOKING FOR?"
+    >
+    <button id="searchBtn" style="border:none; background:none; cursor:pointer;">
+        🔍
+    </button>
+</div>
+
+        <div class="note">✔ Search for destinations like “Japan” or “Porto”</div>
+    </div>
+
+    <div class="bottom-banner">
+        <div class="sale-strip">
+            <span>ON SALE • ON SALE • ON SALE • ON SALE • </span>
+        </div>
+
+        DREAM TRIPS OF THE WORLD <br>
+        <button onclick="openModal()">OPEN</button>
+    </div>
+
+</div>
+
+<!-- ---------------- BOOK POPUP ---------------- -->
+<div id="bookModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">✕</span>
+
+        <div class="modal-inner">
+            <img src="./ASSERTS/ream-tip.webp" class="book-img">
+
+            <div class="details">
+                <p class="new-tag">NEW</p>
+                <h1>Dream Trips of the World</h1>
+                <p class="desc">
+                    The definitive bucket list travel guide featuring 100 dream trips across the world.
+                </p>
+                <p class="price">$45.00</p>
+                <button class="details-btn">VIEW DETAILS</button>
+            </div>
+        </div>
+
+        <div class="close-bottom" onclick="closeModal()">CLOSE</div>
+    </div>
+</div>
+
+<!-- ---------------- SIGN-IN SLIDING PANEL ---------------- -->
+<div id="signinPanel" class="signin-panel">
+
+    <span class="close-signin" onclick="closeSignin()">✕</span>
+
+    <h2 id="authTitle">Create Your Account</h2>
+<p class="signin-subtext" id="authSubtext">
+  Sign up to Lonely Planet to continue.
+</p>
+
+   
+    <a href="https://accounts.google.com" class="social-btn google">
+  Continue with Google
+</a>
+ <a href="https://facebook.com" class="social-btn fb">
+  Continue with Facebook
+</a>
+ <a href="https://appleid.apple.com" class="social-btn apple">
+  Continue with Apple
+</a>
+   
+
+    <div class="divider"><span>OR</span></div>
+
+    <label>First Name</label>
+<input id="nameInput" type="text" placeholder="Enter your name">
+
+<label>Email address *</label>
+<input id="emailInput" type="email" placeholder="Enter your email">
+
+<label>Password *</label>
+<input id="passwordInput" type="password" placeholder="Enter password">
+
+
+   <button class="submit-btn" id="signupBtn" onclick="handleSignup()">
+  Create Account
+</button>
+
+<p style="text-align:center; margin-top:15px;">
+  Already have an account?
+  <a href="#" onclick="switchToLogin()">Login</a>
+</p>
+
+<p style="text-align:center; margin-top:10px; display:none;" id="signupLink">
+  New user?
+  <a href="#" onclick="switchToSignup()">Create Account</a>
+</p>
+
+<button class="submit-btn" id="loginBtn" style="display:none;" onclick="handleLogin()">
+  Login
+</button>
+
+
+</div>
+
+<!-- ================= EXPLORE SECTION ================= -->
+<section class="explore-section">
+
+    <div class="explore-header">
+        <div class="explore-left">
+            <span>YOUR JOURNEY BEGINS HERE.</span>
+            <div class="explore-line"></div>
+        </div>
+        <span class="explore-right">CHOOSE YOUR FIRST STEP.</span>
+    </div>
+
+    <div class="explore-cards">
+
+        <!-- Card 1 -->
+        <div class="explore-card" style="background-image: url('./ASSERTS/mini.jpeg');">
+            <p class="eyebrow">SITEWIDE SALE</p>
+            <h2>GET 25% OFF</h2>
+            <button class="explore-btn">START GIFTING →</button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="explore-card" style="background-image: url('./ASSERTS/waterfall.jpeg');">
+            <p class="eyebrow">READ</p>
+            <h2>STORIES</h2>
+            <button class="explore-btn">FIND INSPIRATION →</button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="explore-card" style="background-image: url('./ASSERTS/journey.jpeg');">
+            <p class="eyebrow">TRAVEL WITH US</p>
+            <h2>JOURNEYS</h2>
+            <button class="explore-btn">START PLANNING →</button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= TRIP SECTION ================= -->
+<section class="trip-section">
+
+    <h2 class="trip-title">Book your dream trip</h2>
+    <p class="trip-sub">Lock in these 2026 travel plans. Check out our favorite ready-to-book trips crafted by our team of experts all over the world.</p>
+
+   
+
+    <!-- ARROWS -->
+    <div class="trip-arrows">
+       <a href="#" class="view-all1" style="text-decoration:none; position:relative;">
+        <button class="trip-arrow" id="tripLeft">‹</button>
+        <button class="trip-arrow" id="tripRight">›</button>
+    </div>
+
+    <!-- CARD CONTAINER -->
+    <div class="trip-cards" id="tripScroll">
+
+       <!-- CARD 1 -->
+<div class="trip-card">
+    <div class="trip-top">LONELY PLANET JOURNEYS</div>
+    <img src="./ASSERTS/card8.avif">
+    <div class="trip-body">
+        <p class="trip-days">10 DAYS / 9 NIGHTS</p>
+        <h3 class="trip-title-text">SARDINIA'S SPECTACULAR SERENADE: 10 DAYS ON THE ITALIAN ISLAND</h3>
+        <p class="trip-price">FROM $4,500 <br><span>per person</span></p>
+        <button class="trip-btn" onclick="addToCart(211,'Japan 1212s Golden Route',6856420,'./ASSERTS/card11.avif')">BOOK NOW →</button>
+        
+    </div>
+</div>
+
+<!-- CARD 2 -->
+<div class="trip-card">
+    <div class="trip-top">LONELY PLANET JOURNEYS</div>
+    <img src="./ASSERTS/card11.avif">
+    <div class="trip-body">
+        <p class="trip-days">14 DAYS / 13 NIGHTS</p>
+        <h3 class="trip-title-text">JAPAN’S GOLDEN ROUTE: TOKYO, KANAZAWA, KYOTO, AND FUJI</h3>
+        <p class="trip-price">FROM $6,200 <br><span>per person</span></p>
+        <button class="trip-btn" onclick="addToCart(212,'Japans 11112267 Golden Route',6909820,'./ASSERTS/japan.jpg')">BOOK NOW →</button>
+    </div>
+</div>
+
+<!-- CARD 3 -->
+<div class="trip-card">
+    <div class="trip-top">LONELY PLANET JOURNEYS</div>
+    <img src="./ASSERTS/card3.avif">
+    <div class="trip-body">
+        <p class="trip-days">7 DAYS / 6 NIGHTS</p>
+        <h3 class="trip-title-text">MEXICO CITY: A WEEK OF CULTURAL AND CULINARY MARVELS</h3>
+        <p class="trip-price">FROM $2,415 <br><span>per person</span></p>
+        <button class="trip-btn" onclick="addToCart(224,'Japan 3s Golden Route',16820,'./ASSERTS/ab1.jpeg')">BOOK NOW →</button>
+    </div>
+</div>
+
+<!-- CARD 4 -->
+<div class="trip-card">
+    <div class="trip-top">LONELY PLANET JOURNEYS</div>
+    <img src="./ASSERTS/card6.avif">
+    <div class="trip-body">
+        <p class="trip-days">12 DAYS / 11 NIGHTS</p>
+        <h3 class="trip-title-text">THE MIGHTY MEKONG DELTA: FLOATING MARKETS & RIVER VILLAGES</h3>
+        <p class="trip-price">FROM $3,025 <br><span>per person</span></p>
+        <button class="trip-btn" onclick="addToCart(299,'Japan s34433 Golden Route',682660,'./ASSERTS/ab1.jpeg')">BOOK NOW →</button>
+    </div>
+</div>
+
+<!-- CARD 5 -->
+<div class="trip-card">
+    <div class="trip-top">LONELY PLANET JOURNEYS</div>
+    <img src="./ASSERTS/card7.avif">
+    <div class="trip-body">
+        <p class="trip-days">11 DAYS / 10 NIGHTS</p>
+        <h3 class="trip-title-text">MÁLAGA, SEVILLE & THE COSTA DE LA LUZ: SOUTHERN SPAIN</h3>
+        <p class="trip-price">FROM $3,650 <br><span>per person</span></p>
+        <button class="trip-btn" onclick="addToCart(266,'Japan s444 Golden Route',684420,'./ASSERTS/ab3.jpeg')">BOOK NOW →</button>
+    </div>
+</div>
+
+<!-- CARD 6 -->
+<div class="trip-card">
+    <div class="trip-top">LONELY PLANET JOURNEYS</div>
+    <img src="./ASSERTS/card6.avif">
+    <div class="trip-body">
+        <p class="trip-days">10 DAYS / 9 NIGHTS</p>
+        <h3 class="trip-title-text">FINLAND'S ARCTIC EXPEDITION IN 10 DAYS</h3>
+        <p class="trip-price">FROM $4,080 <br><span>per person</span></p>
+        <button class="trip-btn" onclick="addToCart(281,'Japan s 222444Golden Route',68220,'./ASSERTS/ab2.jpeg')">BOOK NOW →</button>
+    </div>
+</div>
+
+<!-- CARD 7 -->
+<div class="trip-card">
+    <div class="trip-top">LONELY PLANET JOURNEYS</div>
+    <img src="./ASSERTS/card7.avif">
+    <div class="trip-body">
+        <p class="trip-days">14 DAYS / 13 NIGHTS</p>
+        <h3 class="trip-title-text">PERU UNCOVERED: A JOURNEY FROM COAST TO ANDES</h3>
+        <p class="trip-price">FROM $4,895 <br><span>per person</span></p>
+        <button class="trip-btn" onclick="addToCart(297,'Japan s2233 Golden Route',26820,'./ASSERTS/k1.webp')">BOOK NOW →</button>
+    </div>
+</div>
+
+<!-- CARD 8 -->
+<div class="trip-card">
+    <div class="trip-top">LONELY PLANET JOURNEYS</div>
+    <img src="./ASSERTS/card8.avif">
+    <div class="trip-body">
+        <p class="trip-days">9 DAYS / 8 NIGHTS</p>
+        <h3 class="trip-title-text">PORTUGAL’S AZORES: NATURE, CULTURE & WHALE WATCHING</h3>
+        <p class="trip-price">FROM $3,050 <br><span>per person</span></p>
+        <button class="trip-btn" onclick="addToCart(227,'Japan222 s Golden Route',68220,'./ASSERTS/k2.webp')">BOOK NOW →</button>
+    </div>
+</div>
+
+<!-- CARD 9 -->
+<div class="trip-card">
+    <div class="trip-top">LONELY PLANET JOURNEYS</div>
+    <img src="./ASSERTS/card9.avif">
+    <div class="trip-body">
+        <p class="trip-days">10 DAYS / 9 NIGHTS</p>
+        <h3 class="trip-title-text">SOUTH AFRICA: CAPE TOWN, KRUGER & LUXURY SAFARI</h3>
+        <p class="trip-price">FROM $6,300 <br><span>per person</span></p>
+        <button class="trip-btn" onclick="addToCart(223,'Japan s11 Golden Route',68120,'./ASSERTS/k3.webp')">BOOK NOW →</button>
+    </div>
+</div>
+
+<!-- CARD 10 -->
+<div class="trip-card">
+    <div class="trip-top">LONELY PLANET JOURNEYS</div>
+    <img src="./ASSERTS/card10.avif">
+    <div class="trip-body">
+        <p class="trip-days">8 DAYS / 7 NIGHTS</p>
+        <h3 class="trip-title-text">ADVENTURES IN PARADISE: THAILAND'S ISLAND OASES</h3>
+        <p class="trip-price">FROM $2,900 <br><span>per person</span></p>
+        <button class="trip-btn" onclick="addToCart(224,'Japan 3s Golden Route',16820,'./ASSERTS/k4.webp')">BOOK NOW →</button>
+    </div>
+</div>
+
+<!-- CARD 11 -->
+<div class="trip-card">
+    <div class="trip-top">LONELY PLANET JOURNEYS</div>
+    <img src="./ASSERTS/card11.avif">
+    <div class="trip-body">
+        <p class="trip-days">15 DAYS / 14 NIGHTS</p>
+        <h3 class="trip-title-text">SOUTHERN AFRICA SAFARI: ZIMBABWE & BOTSWANA</h3>
+        <p class="trip-price">FROM $7,750 <br><span>per person</span></p>
+        <button class="trip-btn" onclick="addToCart(241,'Japan 2s Golden Route',6920,'./ASSERTS/k6.webp')">BOOK NOW →</button>
+    </div>
+</div>
+
+<!-- CARD 12 -->
+<div class="trip-card">
+    <div class="trip-top">LONELY PLANET JOURNEYS</div>
+    <img src="./ASSERTS/card11.avif">
+    <div class="trip-body">
+        <p class="trip-days">11 DAYS / 10 NIGHTS</p>
+        <h3 class="trip-title-text">THE ANDES & AMAZON DISCOVERY</h3>
+        <p class="trip-price">FROM $5,200 <br><span>per person</span></p>
+        <button class="trip-btn" onclick="addToCart(236,'Japan1 s Golden Route',6720,'./ASSERTS/k6.webp')">BOOK NOW →</button>
+    </div>
+</div>
+
+    </div>
+
+
+</section>
+
+
+<!-- ================= WHEELS TURNING SECTION ================= -->
+<section class="wheels-section">
+
+    <h2 class="wheels-title">Get your wheels turning</h2>
+
+    <div class="wheels-cards">
+
+        <!-- CARD 1 -->
+        <div class="wheels-card" style="background-image: url('./ASSERTS/roadtrip1.jpeg');">
+            <div class="wheels-content">
+                <p class="wheels-tag">EXPLORE WITH STARLINK</p>
+                <h3 class="wheels-heading">ROAD TRIPS</h3>
+                <button class="wheels-btn">READ MORE →</button>
+            </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="wheels-card" style="background-image: url('./ASSERTS/roadtrip2.jpeg');">
+            <div class="wheels-content">
+                <p class="wheels-tag">EXPLORE WITH STARLINK</p>
+                <h3 class="wheels-heading">RV TRAVEL</h3>
+                <button class="wheels-btn">READ MORE →</button>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= TRUST BANNER SECTION ================= -->
+<section class="trust-banner-section">
+    
+    <div class="trust-banner-wrapper">
+
+        <img src="./ASSERTS/truest-baner.png" class="trust-banner-image">
+
+        <button class="trust-banner-btn" >Shop now</button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= TRENDING SECTION ================= -->
+<section class="trending-section">
+
+    <h2 class="trending-title">Trending now on Lonely Planet</h2>
+
+    <div class="trending-cards">
+
+        <!-- CARD 1 -->
+        <div class="trend-card" style="background-image: url('https://picsum.photos/id/1024/900/600');">
+
+            <div class="trend-top-label">
+                <img src="https://cdn-icons-png.flaticon.com/512/64/64113.png" class="trend-icon">
+                LONELY PLANET'S
+            </div>
+
+            <h3 class="trend-heading">BEST IN TRAVEL 2026</h3>
+
+            <button class="trend-btn">SEE THE LIST →</button>
+
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="trend-card" style="background-image: url('https://picsum.photos/id/1036/900/600');">
+
+            <div class="trend-top-label">
+                <img src="https://cdn-icons-png.flaticon.com/512/64/64113.png" class="trend-icon">
+                8 TRIPS THAT WILL MAKE YOU APPRECIATE WINTER
+            </div>
+
+            <h3 class="trend-heading">WHERE TO GO THIS WINTER</h3>
+
+            <button class="trend-btn">VIEW THE LIST →</button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= Freatured SECTION ================= -->
+<section class="featured-section">
+
+    <div class="featured-top">
+        <h2>Featured destinations</h2>
+
+        <div class="right-controls">
+            <a href="#" class="view-all">VIEW ALL</a>
+            <button class="nav-btn" id="featLeft">‹</button>
+            <button class="nav-btn" id="featRight">›</button>
+        </div>
+    </div>
+
+    <div class="featured-wrapper" id="featuredScroll">
+
+        <!-- CARD 1 -->
+        <div class="card">
+            <img src="./ASSERTS/t1.avif">
+            <div class="card-info">
+                <span class="region">EUROPE</span>
+                <h4>IRELAND</h4>
+                <div class="underline"></div>
+                <div class="discover">DISCOVER →</div>
+            </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="card">
+            <img src="./ASSERTS/t2.avif">
+            <div class="card-info">
+                <span class="region">EUROPE</span>
+                <h4>ICELAND</h4>
+                <div class="underline"></div>
+                <div class="discover">DISCOVER →</div>
+            </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="card">
+            <img src="./ASSERTS/t3.avif">
+            <div class="card-info">
+                <span class="region">THE USA</span>
+                <h4>SAN FRANCISCO</h4>
+                <div class="underline"></div>
+                <div class="discover">DISCOVER →</div>
+            </div>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="card">
+            <img src="./ASSERTS/t4.avif">
+            <div class="card-info">
+                <span class="region">DENMARK</span>
+                <h4>COPENHAGEN</h4>
+                <div class="underline"></div>
+                <div class="discover">DISCOVER →</div>
+            </div>
+        </div>
+
+        <!-- CARD 5 -->
+        <div class="card">
+            <img src="./ASSERTS/t5.avif">
+            <div class="card-info">
+                <span class="region">MOROCCO</span>
+                <h4>MARRAKECH</h4>
+                <div class="underline"></div>
+                <div class="discover">DISCOVER →</div>
+            </div>
+        </div>
+
+        <!-- CARD 6 -->
+        <div class="card">
+            <img src="./ASSERTS/t6.avif">
+            <div class="card-info">
+                <span class="region">ITALY</span>
+                <h4>PUGLIA</h4>
+                <div class="underline"></div>
+                <div class="discover">DISCOVER →</div>
+            </div>
+        </div>
+
+        <!-- CARD 7 -->
+        <div class="card">
+            <img src="./ASSERTS/t7.avif">
+            <div class="card-info">
+                <span class="region">THE USA</span>
+                <h4>YELLOWSTONE NATIONAL PARK</h4>
+                <div class="underline"></div>
+                <div class="discover">DISCOVER →</div>
+            </div>
+        </div>
+
+        <!-- CARD 8 -->
+        <div class="card">
+            <img src="./ASSERTS/t8.avif">
+            <div class="card-info">
+                <span class="region">THAILAND</span>
+                <h4>CHIANG MAI</h4>
+                <div class="underline"></div>
+                <div class="discover">DISCOVER →</div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= WINTER SECTION ================= -->
+
+<section class="winter-section">
+
+    <div class="winter-content">
+        <p class="winter-tag">OUR FAVORITE PLACES</p>
+
+        <h1 class="winter-title">WINTRY MONTRÉAL</h1>
+
+        <p class="winter-desc">
+            At once bustling and tranquil, hushed and twinkling, Montréal is trending for its 
+            cozy winter atmosphere. Here, cold weather isn’t feared but embraced, with ample 
+            outdoor activities like ice skating and cross-country skiing.
+        </p>
+
+        <a href="#" class="winter-btn">EXPLORE →</a>
+    </div>
+
+    <div class="winter-image">
+        <img src="./ASSERTS/s1.webp" alt="">
+    </div>
+
+</section>
+
+
+<!-- ================= AD SECTION ================= -->
+
+
+<section class="trust-banner-section">
+    
+    <div class="trust-banner-wrapper">
+
+        <img src="./ASSERTS/truest-baner.png" class="trust-banner-image">
+
+        <button class="trust-banner-btn">Shop now</button>
+
+    </div>
+
+</section>
+
+<!-- ================= STORIES SECTION ================= -->
+
+<section class="stories-section">
+
+    <div class="stories-top">
+        <h2>Latest stories</h2>
+
+        <div class="stories-controls">
+            <a href="#" class="view-all2">VIEW ALL</a>
+            <button class="stories-btn" id="storyLeft">‹</button>
+            <button class="stories-btn" id="storyRight">›</button>
+        </div>
+    </div>
+
+    <div class="stories-wrapper" id="storiesScroll">
+
+        <!-- CARD 1 -->
+        <div class="story-card">
+            <img src="./ASSERTS/u1.avif">
+            <p class="story-meta">JAN 4, 2025 — 14 MIN READ</p>
+            <h4>A GUIDE TO ALL 20 ARRONDISSEMENTS IN PARIS</h4>
+            <div class="story-line"></div>
+            <span class="read-more">READ STORY →</span>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="story-card">
+            <img src="./ASSERTS/u2.avif">
+            <p class="story-meta">DEC 6, 2025 — 6 MIN READ</p>
+            <h4>INSIDE THE WORLD'S FIRST DEAF-OWNED DIVE COMPANY</h4>
+            <div class="story-line"></div>
+            <span class="read-more">READ STORY →</span>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="story-card">
+            <img src="./ASSERTS/u3.avif">
+            <p class="story-meta">DEC 5, 2025 — 11 MIN READ</p>
+            <h4>GUIDE TO LUANG PRASANG</h4>
+            <div class="story-line"></div>
+            <span class="read-more">READ STORY →</span>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="story-card">
+            <img src="./ASSERTS/u4.avif">
+            <p class="story-meta">DEC 5, 2025 — 6 MIN READ</p>
+            <h4>RIDING THE CALIFORNIA ZEPHYR</h4>
+            <div class="story-line"></div>
+            <span class="read-more">READ STORY →</span>
+        </div>
+
+        <!-- CARD 5 -->
+        <div class="story-card">
+            <img src="./ASSERTS/u5.avif">
+            <p class="story-meta">DEC 5, 2025 — 6 MIN READ</p>
+            <h4>20 OF THE BEST THINGS TO DO IN LUANG PRASANG, LAOS</h4>
+            <div class="story-line"></div>
+            <span class="read-more">READ STORY →</span>
+        </div>
+
+        <!-- CARD 6 -->
+        <div class="story-card">
+            <img src="./ASSERTS/u6.avif">
+            <p class="story-meta">DEC 5, 2025 — 6 MIN READ</p>
+            <h4>THE BEST TIMES TO VISIT HAVANA</h4>
+            <div class="story-line"></div>
+            <span class="read-more">READ STORY →</span>
+        </div>
+
+        <!-- CARD 7 -->
+        <div class="story-card highlight">
+            <img src="./ASSERTS/u7.avif">
+            <p class="story-meta">DEC 5, 2025 — 8 MIN READ</p>
+            <h4>7 THINGS YOU SHOULD KNOW BEFORE GOING TO ABU DHABI</h4>
+            <div class="story-line"></div>
+            <span class="read-more">READ STORY →</span>
+        </div>
+
+        <!-- CARD 8 -->
+        <div class="story-card">
+            <img src="./ASSERTS/u8.avif">
+            <p class="story-meta">DEC 5, 2025 — 8 MIN READ</p>
+            <h4>9 WAYS TO SEE THE BEAUTY OF BELIZE ON A BUDGET</h4>
+            <div class="story-line"></div>
+            <span class="read-more">READ STORY →</span>
+        </div>
+
+        <!-- CARD 9 -->
+        <div class="story-card">
+            <img src="./ASSERTS/u9.avif">
+            <p class="story-meta">DEC 4, 2025 — 7 MIN READ</p>
+            <h4>THE BEST TIME TO VISIT THE DOMINICAN REPUBLIC</h4>
+            <div class="story-line"></div>
+            <span class="read-more">READ STORY →</span>
+        </div>
+
+        <!-- CARD 10 -->
+        <div class="story-card">
+            <img src="./ASSERTS/u10.avif">
+            <p class="story-meta">DEC 4, 2025 — 9 MIN READ</p>
+            <h4>A GUIDE TO GERMAN SAUNAS & CULTURE</h4>
+            <div class="story-line"></div>
+            <span class="read-more">READ STORY →</span>
+        </div>
+        <!-- CARD 11 — CAIRO -->
+        <div class="story-card">
+            <img src="./ASSERTS/u11.avif">
+            <p class="story-meta">DEC 4, 2025 — 9 MIN READ</p>
+            <h4>6 OF THE BEST FREE THINGS TO DO IN CAIRO</h4>
+            <div class="story-line"></div>
+            <span class="read-more">READ STORY →</span>
+        </div>
+
+        <!-- CARD 12 — ALPINE BERNINA EXPRESS -->
+        <div class="story-card">
+            <img src="./ASSERTS/u12.avif">
+            <p class="story-meta">DEC 4, 2025 — 6 MIN READ</p>
+            <h4>GUIDE TO THE ALPINE BERNINA EXPRESS</h4>
+            <div class="story-line"></div>
+            <span class="read-more">READ STORY →</span>
+        </div>
+
+
+    </div>
+
+</section>
+
+<!-- ================= NEWSLETTER SECTION ================= -->
+<section class="newsletter-section">
+
+    <div class="pink-tag">OUR GUIDES. <br>YOUR STORIES.</div>
+
+    <h2 class="newsletter-title">SUBSCRIBE TO THE LONELY PLANET NEWSLETTER</h2>
+
+    <p class="newsletter-subtext">
+        Get access to everything Lonely Planet, plus 20% off your first order.
+    </p>
+
+    <div class="newsletter-input">
+        <input type="email" placeholder="ENTER YOUR EMAIL">
+        <button>SUBSCRIBE NOW</button>
+    </div>
+
+    <p class="newsletter-privacy">
+        Subscribe to our newsletters and promotions. Read our 
+        <a href="#">Privacy Policy</a>.
+    </p>
+
+</section>
+
+
+<!-- ================= FOOTER SECTION ================= -->
+<footer class="footer-section">
+
+    <div class="footer-container">
+
+        <!-- LEFT COLUMN -->
+        <div class="footer-left">
+            <h3 class="footer-logo">lonely planet</h3>
+            <p class="footer-slogan">OUR GUIDES. YOUR STORIES.</p>
+
+            <p class="footer-heading">Follow us</p>
+
+            <div class="footer-icons">
+                <i class="ri-facebook-fill"></i>
+                <i class="ri-instagram-line"></i>
+                <i class="ri-twitter-x-line"></i>
+                <i class="ri-youtube-fill"></i>
+                <i class="ri-pinterest-fill"></i>
+            </div>
+
+            <p class="footer-heading" style="margin-top:25px;">Join our Newsletter</p>
+            <p class="footer-small">Get exclusive discounts & more!</p>
+
+            <div class="footer-newsletter">
+                <input type="email" placeholder="EMAIL ADDRESS">
+                <button>SIGN UP</button>
+            </div>
+
+            <p class="footer-privacy">
+                Subscribe to Lonely Planet newsletters and promotions. <br>
+                Read our <a href="#">Privacy Policy</a>.
+            </p>
+        </div>
+
+        <!-- MIDDLE AND RIGHT FOOTER COLUMNS -->
+        <div class="footer-links">
+
+            <div class="footer-col">
+                <h4>TOP DESTINATIONS</h4>
+                <p>New York City</p>
+                <p>Paris</p>
+                <p>Italy</p>
+                <p>Costa Rica</p>
+                <p>Japan</p>
+                <p>USA</p>
+                <p>Amsterdam</p>
+                <p>Portugal</p>
+                <p>Cancún</p>
+                <p>Chicago</p>
+                <p>England</p>
+                <p>Tokyo</p>
+                <p>France</p>
+                <p>Thailand</p>
+                <p>Ireland</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>TRAVEL INTERESTS</h4>
+                <p>Adventure Travel</p>
+                <p>Art and Culture</p>
+                <p>Beaches, Coasts & Islands</p>
+                <p>Family Holidays</p>
+                <p>Festivals</p>
+                <p>Food and Drink</p>
+                <p>Honeymoon and Romance</p>
+                <p>Road Trips</p>
+                <p>Sustainable Travel</p>
+                <p>Travel on a Budget</p>
+                <p>Wildlife & Nature</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>SHOP</h4>
+                <p>Destination Guides</p>
+                <p>Lonely Planet Kids</p>
+                <p>Lonely Planet Shop</p>
+                <p>Non-English Guides</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>ABOUT US</h4>
+                <p>About Lonely Planet</p>
+                <p>Contact Us</p>
+                <p>Trade & Advertising</p>
+                <p>Privacy Policy</p>
+                <p>Terms & Conditions</p>
+                <p>Work For Us</p>
+                <p>Write For Us</p>
+                <p>Sitemap</p>
+                <p>Cookie Settings</p>
+                <p>Do Not Sell or Share My Personal Information</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2025 Lonely Planet, a Red Ventures company. All rights reserved.</p>
+
+        <div class="footer-lang">
+            <button>LANGUAGE: ENGLISH</button>
+        </div>
+    </div>
+
+</footer>
+
+<!-- <div id="cartModal" style="display:none;
+     position:fixed; inset:0;
+     background:rgba(0,0,0,0.5);
+     justify-content:center;
+     align-items:center; z-index:99999;">
+  <div style="background:white; padding:20px; width:350px; border-radius:8px;">
+    <h3>Your Cart</h3>
+    <div id="cartItems"></div>
+    <p id="cartTotal"></p>
+    <button onclick="closeCart()">Close</button>
+  </div>
+</div> -->
+
+
+
+<!-- ---------------- JAVASCRIPT ---------------- -->
+ <script src="./cart.js"></script>
+<script src="./index.js"></script>
+
+
+</body>
+</html>
