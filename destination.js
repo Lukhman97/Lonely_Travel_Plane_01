@@ -45,13 +45,12 @@ function handleSignup() {
     updateNavbar();
 }
 
-/* ===================== LOGIN ===================== */
+// ---------- LOGIN ----------
 function handleLogin() {
-    const email = document.querySelector('input[placeholder="Enter your email"]').value.trim();
-    const password = document.querySelector('input[placeholder="Enter password"]').value.trim();
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value.trim();
 
-    let users = JSON.parse(localStorage.getItem("users")) || [];
-
+    const users = JSON.parse(localStorage.getItem("users")) || [];
     const user = users.find(u => u.email === email && u.password === password);
 
     if (!user) {
@@ -59,45 +58,37 @@ function handleLogin() {
         return;
     }
 
-    localStorage.setItem("loggedInUser", email);
-    alert("Login successful!");
+    // LOGIN SUCCESS
+    localStorage.setItem("loggedInUser", "true"); // simple flag
     closeSignin();
     updateNavbar();
 }
 
-/* ===================== LOGOUT ===================== */
+// ---------- LOGOUT ----------
 function logout() {
     localStorage.removeItem("loggedInUser");
-    updateNavbar();
-    alert("Logged out successfully");
+    window.location.href = "login.html";
 }
 
-/* ===================== NAVBAR UPDATE ===================== */
+
+// ---------- NAVBAR UPDATE ----------
 function updateNavbar() {
-    const email = localStorage.getItem("loggedInUser");
-    const users = JSON.parse(localStorage.getItem("users")) || [];
-    const user = users.find(u => u.email === email);
+    const isLoggedIn = localStorage.getItem("loggedInUser");
 
-    const welcomeUser = document.getElementById("welcomeUser");
     const signInBtn = document.getElementById("signInBtn");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const showCart = document.getElementById("showCart");
+    const userMenu = document.getElementById("userMenu");
 
-    if (user) {
-        welcomeUser.innerText = `Welcome, ${user.name} 👋`;
-        welcomeUser.style.display = "inline";
+    if (!signInBtn || !userMenu) return; // 🔒 NAV safety
+
+    if (isLoggedIn) {
         signInBtn.style.display = "none";
-        logoutBtn.style.display = "inline-block";
+        userMenu.style.display = "inline-flex";
     } else {
-        welcomeUser.style.display = "none";
         signInBtn.style.display = "inline-block";
-        logoutBtn.style.display = "none";
+        userMenu.style.display = "none";
     }
-
-    showCart.style.display = "inline";
 }
 
-updateNavbar();
 
 /* ===================== CART ===================== */
 const showCartBtn = document.getElementById("showCart");
@@ -252,3 +243,17 @@ if (navSearchIcon && navSearchInput) {
     });
 }
 
+// ---------- SETTINGS ----------
+function openSettings() {
+    document.getElementById("settingsModal").style.display = "flex";
+}
+
+function closeSettings() {
+    document.getElementById("settingsModal").style.display = "none";
+}
+
+function changePassword() {
+    alert("Change password feature coming soon 🔐");
+}
+
+document.addEventListener("DOMContentLoaded", updateNavbar);

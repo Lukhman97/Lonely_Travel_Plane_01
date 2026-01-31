@@ -50,48 +50,6 @@ function openSignin() {
 function closeSignin() {
     document.getElementById("signinPanel")?.classList.remove("active");
 }
-
-function logout() {
-    localStorage.removeItem("loggedInUser");
-    updateNavbar();
-    alert("Logged out successfully");
-}
-
-function updateNavbar() {
-    const email = localStorage.getItem("loggedInUser");
-    const users = JSON.parse(localStorage.getItem("users")) || [];
-    const user = users.find(u => u.email === email);
-
-    const welcomeUser = document.getElementById("welcomeUser");
-    const signInBtn = document.getElementById("signInBtn");
-    const logoutBtn = document.getElementById("logoutBtn");
-
-    if (user) {
-        welcomeUser.innerText = `Welcome, ${user.name} 👋`;
-        welcomeUser.style.display = "inline";
-        signInBtn.style.display = "none";
-        logoutBtn.style.display = "inline-block";
-    } else {
-        welcomeUser.style.display = "none";
-        signInBtn.style.display = "inline-block";
-        logoutBtn.style.display = "none";
-    }
-}
-
-updateNavbar();
-
-/* =====================================================
-   CART (REDIRECT)
-===================================================== */
-
-const showCart = document.getElementById("showCart");
-
-if (showCart) {
-    showCart.addEventListener("click", () => {
-        window.location.href = "cart.html";
-    });
-}
-
 function addToCart(id, name, price, img) {
     let cart = JSON.parse(localStorage.getItem("cart")) || [];
     cart.push({ id, name, price, img, qty: 1 });
@@ -129,4 +87,64 @@ if (uniqueCarousel && uniquePrev && uniqueNext) {
 
     uniquePrev.onclick = () =>
         uniqueCarousel.scrollBy({ left: -400, behavior: "smooth" });
+}
+
+
+
+// ---------- LOGIN ----------
+function handleLogin() {
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value.trim();
+
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+    const user = users.find(u => u.email === email && u.password === password);
+
+    if (!user) {
+        alert("Invalid email or password");
+        return;
+    }
+
+    // LOGIN SUCCESS
+    localStorage.setItem("loggedInUser", "true"); // simple flag
+    closeSignin();
+    updateNavbar();
+}
+
+// ---------- LOGOUT ----------
+function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "login.html";
+}
+
+
+// ---------- NAVBAR UPDATE ----------
+function updateNavbar() {
+    const isLoggedIn = localStorage.getItem("loggedInUser");
+
+    const signInBtn = document.getElementById("signInBtn");
+    const userMenu = document.getElementById("userMenu");
+
+    if (isLoggedIn) {
+        signInBtn.style.display = "none";
+        userMenu.style.display = "inline-flex";
+    } else {
+        signInBtn.style.display = "inline-block";
+        userMenu.style.display = "none";
+    }
+}
+
+// ---------- ON PAGE LOAD ----------
+document.addEventListener("DOMContentLoaded", updateNavbar);
+
+// ---------- SETTINGS ----------
+function openSettings() {
+    document.getElementById("settingsModal").style.display = "flex";
+}
+
+function closeSettings() {
+    document.getElementById("settingsModal").style.display = "none";
+}
+
+function changePassword() {
+    alert("Change password feature coming soon 🔐");
 }
